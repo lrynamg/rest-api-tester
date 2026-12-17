@@ -1,0 +1,14 @@
+[
+  {"name": "List posts", "method": "GET",
+   "url": "https://jsonplaceholder.typicode.com/posts", "expect_status": 200},
+  {"name": "One post has the expected keys", "method": "GET",
+   "url": "https://jsonplaceholder.typicode.com/posts/1", "expect_status": 200,
+   "expect_keys": ["userId", "id", "title", "body"]},
+  {"name": "Create a post", "method": "POST",
+   "url": "https://jsonplaceholder.typicode.com/posts",
+   "body": {"title": "hello", "body": "world", "userId": 1}, "expect_status": 201},
+  {"name": "Missing resource returns 404", "method": "GET",
+   "url": "https://jsonplaceholder.typicode.com/posts/99999", "expect_status": 404},
+  {"name": "Intentional failure: server error", "method": "GET",
+   "url": "https://httpbin.org/status/500", "expect_status": 200}
+]
